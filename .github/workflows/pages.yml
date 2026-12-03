@@ -25,7 +25,9 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: python3 scripts/check_build.py
-      - run: npx playwright install --with-deps chromium
+      # 托管 Ubuntu 已具备 Chromium 运行库，避免重复下载系统升级与字体。
+      - run: npx playwright install --only-shell chromium
+        timeout-minutes: 3
       - run: npm run test:browser
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
