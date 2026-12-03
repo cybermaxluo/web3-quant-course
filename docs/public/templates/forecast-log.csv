@@ -1,0 +1,1 @@
+data_kind,event_id,event_group,question,rule_version,forecast_at_utc,recorded_at_utc,information_cutoff_utc,p_model,p_market,best_bid_yes,best_ask_yes,quote_available_at_utc,fee_per_share,requested_shares,filled_shares,actual_fill_price,fill_at_utc,action,reason,model_version,settled_at_utc,outcome,status,evidence_url,evidence_snapshot_ref,evidence_available_at_utc
