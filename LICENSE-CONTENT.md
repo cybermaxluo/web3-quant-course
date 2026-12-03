@@ -1,10 +1,10 @@
 # 课程内容许可
 
-Copyright © 2026 cybermaxluo and contributors.
+Copyright © 2026 Max Luo and contributors.
 
 除另有标注，原创课程正文、题目说明与模板文字采用 Creative Commons Attribution 4.0 International（CC BY 4.0）。你可以分享和改编，包括商业使用，但须适当署名、提供许可链接并注明修改；不得暗示原作者为你的版本背书。
 
-建议署名：“改编自 cybermaxluo 与贡献者的《量化入门实验课》，CC BY 4.0”，附本仓库和许可链接。
+建议署名：“改编自 Max Luo 与贡献者的《量化入门实验课》，CC BY 4.0”，附本仓库和许可链接。Max Luo 的 GitHub 账号为 [@cybermaxluo](https://github.com/cybermaxluo)。
 
 - 项目：https://github.com/cybermaxluo/web3-quant-course
 - 许可说明：https://creativecommons.org/licenses/by/4.0/

@@ -2,9 +2,13 @@
 
 **30 天 Web3 与预测市场量化入门：先理解风险，再研究量化。**
 
+作者：**[Max Luo](https://github.com/cybermaxluo)**（GitHub：@cybermaxluo）。[作者与开源许可](https://cybermaxluo.github.io/web3-quant-course/about.html)。
+
 [在线学习](https://cybermaxluo.github.io/web3-quant-course/) · [学习路线](https://cybermaxluo.github.io/web3-quant-course/roadmap.html) · [体验预测市场实验](https://cybermaxluo.github.io/web3-quant-course/lessons/day08.html)
 
 适合希望系统补齐金融、概率统计和回测基础的学习者。每天约 3—4 小时，先预测、调参数、看反馈，再手算、运行 Python、记录研究过程。无需交易账户或入金。
+
+金融、公式或编程从零开始时，先读[零基础准备页](https://cybermaxluo.github.io/web3-quant-course/start.html)。[首次运行指南](https://cybermaxluo.github.io/web3-quant-course/resources.html#第一次运行-python)包括 macOS / Windows 操作、成功输出和改参示范；无需安装 Node.js 才能学习或运行 Python 实验。
 
 - 30 篇完整课程与 30 个浏览器交互实验。
 - 90 道即时反馈选择题，以及 90 道开放题和参考答案。
@@ -43,6 +47,8 @@ python3 "docs/public/exercises/day08.py"
 ```
 
 `npm run check` 执行计算与存储测试、课程完整性检查以及全部 Python 实验。浏览器测试使用 Playwright，首次运行前执行 `npx playwright install chromium`，随后运行 `npm run test:browser`。
+
+还会运行按课文改参数的 Python 回归，检查零期望、零成交、区间宽度与资金假设。维护者可用 `COURSE_BASE_URL="https://cybermaxluo.github.io/web3-quant-course/" npm run test:browser` 复核线上已部署版本；默认仍测试本地构建。
 
 构建结果在 `docs/.vitepress/dist/`。站点部署到 GitHub Pages 的 `/web3-quant-course/` 子路径；改仓库名或自定义域名时，修改 `docs/.vitepress/config.mts` 的 `base` 与对应链接。
 

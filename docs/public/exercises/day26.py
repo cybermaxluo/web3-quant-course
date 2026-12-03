@@ -11,7 +11,8 @@ for threshold, (expected_count, expected_total) in expected.items():
     total = sum(selected)
     assert len(selected) == expected_count
     assert total == expected_total
-    print(f"阈值={threshold:.2f}: 数量={len(selected)}, 总收益={total}, 均值={total/len(selected):.2f}")
+    average = f"{total/len(selected):.2f}" if selected else "不适用（无模拟成交）"
+    print(f"阈值={threshold:.2f}: 数量={len(selected)}, 总收益={total}, 均值={average}")
 
 selected = [net for score, net in events if score >= 0.08]
 assert selected == [4, 1]

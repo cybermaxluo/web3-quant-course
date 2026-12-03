@@ -2,6 +2,7 @@
   "name": "web3-quant-course",
   "private": true,
   "version": "1.0.0",
+  "author": { "name": "Max Luo", "url": "https://github.com/cybermaxluo" },
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -11,7 +12,7 @@
     "build": "vitepress build docs",
     "preview": "vitepress preview docs --host 127.0.0.1",
     "test": "node --test tests/*.test.mjs",
-    "check": "npm test && python3 scripts/check_course.py",
+    "check": "npm test && python3 scripts/check_course.py && python3 -m unittest discover -s tests -p 'test_exercises_*.py'",
     "test:browser": "playwright test"
   },
   "devDependencies": {

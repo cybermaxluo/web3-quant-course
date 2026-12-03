@@ -19,14 +19,18 @@ for label, q, c, expected in scenarios:
     assert isclose(net, expected, abs_tol=1e-10)
     print(f"{label}: q={q:.2f}, c={c:.2f}, 支出={outlay:.2f}, 期望净收益={net:.2f}")
 
-outlay = 56
+# 等待情景沿用当前输入的基准价、费用、数量与概率。
+_, baseline_q, baseline_c, _ = scenarios[0]
+outlay = n * (baseline_q + baseline_c)
+baseline_net = n * p - outlay
+probability_stress_net = n * 0.50 - outlay
 days = 180
 assumed_annual_cost = 0.10
 capital_days = outlay * days
 opportunity_cost = outlay * assumed_annual_cost * days / 365
-assert capital_days == 10080
+assert isclose(capital_days, 10080)
 assert isclose(opportunity_cost, 2.761643835616438)
-assert isclose(100 * 0.50 - outlay, -6)
-print(f"占用={capital_days}资金日; 假设机会成本={opportunity_cost:.4f}")
-print(f"扣假设机会成本后期望={4-opportunity_cost:.4f}; p降至0.50时净期望=-6.00")
+assert isclose(probability_stress_net, -6)
+print(f"占用={capital_days:g}资金日; 假设机会成本={opportunity_cost:.4f}")
+print(f"扣假设机会成本后期望={baseline_net-opportunity_cost:.4f}; p降至0.50时净期望={probability_stress_net:.2f}")
 print("机会成本是比较假设，不是实际账户扣费。结算争议结果仍须标记未知。")

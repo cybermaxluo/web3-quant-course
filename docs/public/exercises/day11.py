@@ -31,10 +31,13 @@ def main():
     rng = Random(20261211)
     true_p, batch_size, repetitions = 0.60, 20, 10000
     covered = 0
+    total_width = 0.0
     for _ in range(repetitions):
         k = sum(rng.random() < true_p for _ in range(batch_size))
         low, high = wilson(k, batch_size)
         covered += low <= true_p <= high
+        total_width += high - low
+    print(f"每批样本数：{batch_size}；平均区间宽度：{total_width / repetitions:.4f}")
     print(f"固定种子；{repetitions} 批模拟覆盖率：{covered / repetitions:.4f}")
     print("覆盖率针对构造程序；不是固定参数的事后概率。")
 

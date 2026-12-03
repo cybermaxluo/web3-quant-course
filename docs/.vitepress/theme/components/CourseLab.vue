@@ -23,6 +23,7 @@ const format = (value, digits = 2) => typeof value === 'number' ? new Intl.Numbe
     <div class="lab-heading"><span class="eyebrow">动手观察 · 教学模拟</span><button class="text-button" @click="reset">重置实验</button></div>
     <h3 :id="`${day}-lab-title`">{{ activity.title }}</h3>
     <p class="lab-question"><strong>先猜一猜：</strong>{{ activity.question }}</p>
+    <p class="lab-help">先记录预测，再一次只调一个参数，比较读数变化。点击滑块后可用方向键微调；“重置实验”恢复本课默认情景。看不懂名称时，先读下方讲解，再回来操作。</p>
     <div class="lab-controls">
       <div v-for="control in activity.controls" :key="control.key" class="lab-control">
         <label :for="`${day}-${control.key}`">{{ control.label }} <output :for="`${day}-${control.key}`">{{ values[control.key] }} {{ control.unit }}</output></label>

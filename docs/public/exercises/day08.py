@@ -18,8 +18,8 @@ lose_profit = -initial_cost
 expected_profit = probability * win_profit + (1 - probability) * lose_profit
 assert isclose(initial_cost, 53)
 assert isclose(win_profit, 47) and isclose(lose_profit, -53)
-assert isclose(expected_profit, 3)
-assert isclose(expected_profit, quantity * (probability - price - fee))
+assert isclose(expected_profit, 3, abs_tol=1e-9)
+assert isclose(expected_profit, quantity * (probability - price - fee), abs_tol=1e-9)
 print(f"联合比例 {joint:.2%}；事件给定信号 {conditional:.2%}；信号给定事件 {reverse_conditional:.2%}")
 print(f"成功利润 {win_profit:.2f} U；失败利润 {lose_profit:.2f} U")
 print(f"期望净利润 {expected_profit:.2f} U；按投入计算的期望收益率 {expected_profit / initial_cost:.3%}")

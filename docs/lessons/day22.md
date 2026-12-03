@@ -62,6 +62,8 @@ Brier模型均值=所有有效配对事件的(p-y)²之和÷有效配对数量�
 
 输入使用上述六个事件；为E5保留空结果，为E6保留空基线。复制<ResourceLink path="/templates/forecast-log.csv" text="预测日志模板" />，给每个事件补一个带时区的截点和登记时间，写明这些时间也是模拟值。另加一条“信息在截点之后才公开”的记录E7，明确标记数据无效。
 
+填写时参照<ResourceLink path="/templates/data-dictionary.md" text="字段字典与七行模拟示例" />：E5用`pending`、E6用`missing_baseline`、E7用`invalid`，无效原因写入`reason`。E7可以已结算但不能评分，因此加入后登记7、已结算6、有效配对仍4。脚本不会自动读取CSV，须由你核对两者是否采用相同数据与资格规则。
+
 ::: tip 运行与改参数
 首次运行保留默认参数。修改前先复制脚本，写下手算预期，再同步更新对应的 `assert` 检查；不要仅删除断言。下载后的运行方式见[实验指南](/resources)。
 :::

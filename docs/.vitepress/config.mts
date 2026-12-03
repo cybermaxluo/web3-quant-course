@@ -14,13 +14,13 @@ export default defineConfig({
   base: '/web3-quant-course/',
   appearance: true,
   cleanUrls: false,
-  head: [['meta', { name: 'theme-color', content: '#6353bd' }]],
+  head: [['meta', { name: 'theme-color', content: '#6353bd' }], ['meta', { name: 'author', content: 'Max Luo' }]],
   themeConfig: {
     nav: [{ text: '学习路线', link: '/roadmap' }, { text: '术语与公式', link: '/glossary' }, { text: '实验与模板', link: '/resources' }],
     sidebar: [
-      { text: '从这里开始', items: [{ text: '课程介绍', link: '/' }, { text: '怎样学完 30 天', link: '/roadmap' }] },
+      { text: '从这里开始', items: [{ text: '课程介绍', link: '/' }, { text: '零基础先读', link: '/start' }, { text: '怎样学完 30 天', link: '/roadmap' }] },
       ...groups.map(group => ({ text: group.text, collapsed: false, items: course.filter(item => item.number >= group.start && item.number <= group.end).map(item => ({ text: `${String(item.number).padStart(2, '0')} ${item.title}`, link: `/lessons/${item.day}` })) })),
-      { text: '查阅与贡献', items: [{ text: '术语与公式', link: '/glossary' }, { text: '实验与模板', link: '/resources' }, { text: '资料来源', link: '/sources' }, { text: '参与贡献', link: '/contributing' }] }
+      { text: '查阅与贡献', items: [{ text: '术语与公式', link: '/glossary' }, { text: '实验与模板', link: '/resources' }, { text: '资料来源', link: '/sources' }, { text: '作者与开源许可', link: '/about' }, { text: '参与贡献', link: '/contributing' }] }
     ],
     socialLinks: [{ icon: 'github', link: 'https://github.com/cybermaxluo/web3-quant-course' }],
     editLink: { pattern: 'https://github.com/cybermaxluo/web3-quant-course/edit/main/docs/:path', text: '改进本页' },
@@ -34,6 +34,6 @@ export default defineConfig({
     sidebarMenuLabel: '课程目录', returnToTopLabel: '返回顶部',
     darkModeSwitchLabel: '切换深浅色', lightModeSwitchTitle: '切换浅色模式', darkModeSwitchTitle: '切换深色模式',
     docFooter: { prev: '上一课', next: '下一课' },
-    footer: { message: '原创代码 MIT · 原创课程 CC BY 4.0', copyright: '教学模拟 · 先检查证据，再讨论收益。' }
+    footer: { message: '原创代码 MIT · 原创课程 CC BY 4.0', copyright: 'Copyright © 2026 Max Luo and contributors' }
   }
 })

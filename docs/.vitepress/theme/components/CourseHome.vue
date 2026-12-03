@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { withBase } from 'vitepress'
 import course from '../../course.json'
 import { useSavedState } from '../useSavedState'
+import AuthorCredit from './AuthorCredit.vue'
 const { state: progress } = useSavedState(() => 'wq:v1:progress', saved => Object.fromEntries(Object.entries(saved).filter(([key, value]) => course.some(item => item.day === key) && value === true)))
 const complete = computed(() => Object.keys(progress.value).length)
 const next = computed(() => course.find(item => !progress.value[item.day]) || course[29])
@@ -18,9 +19,11 @@ const weeks = [
     <section class="home-hero">
       <div class="eyebrow">WEB3 · 预测市场 · 开源课程</div>
       <h1>先理解风险，<br><span>再研究量化。</span></h1>
+      <AuthorCredit />
       <p class="home-lead">30 天，把金融、概率和回测连成一条学习路径。每一课，都从一个可以亲手改变的实验开始。</p>
       <div class="home-actions"><a class="course-button" :href="withBase(`/lessons/${next.day}.html`)">{{ complete ? '继续学习' : '开始第一课' }}</a><a class="secondary-button" :href="withBase('/lessons/day08.html')">先体验预测市场实验</a></div>
       <p class="home-meta">每天 3—4 小时 · 无需交易账户 · 浏览器实验零安装</p>
+      <p class="home-start"><a :href="withBase('/start.html')">第一次接触金融、公式或代码？先读零基础准备页 →</a></p>
       <div class="home-progress" v-if="complete"><span>你的学习记录：已完成 {{ complete }}/30 课</span><progress :value="complete" max="30" aria-label="课程完成进度" /></div>
     </section>
     <section class="home-stats" aria-label="课程内容"><div><strong>30</strong><span>完整课程</span></div><div><strong>30</strong><span>浏览器实验</span></div><div><strong>90</strong><span>即时反馈题</span></div><div><strong>26</strong><span>Python 实验</span></div></section>

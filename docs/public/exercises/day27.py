@@ -41,14 +41,22 @@ cash_cost = 60 + 30 + 20
 time_cost = 8 * 25
 capital_days = opportunities * 89 * 7
 average_capital = capital_days / 30
-peak_capital = 12 * 89
+assumed_peak_positions = 12
+# 并发假设不能超过全部机会，峰值也不能低于平均占用；仍需时间表验证实际峰值。
+candidate_peak = assumed_peak_positions * 89
+peak_capital = candidate_peak if 0 <= assumed_peak_positions <= opportunities and candidate_peak >= average_capital else None
+peak_upper_bound = opportunities * 89
 assert trading_net == 160
 assert trading_net - cash_cost == 50
 assert trading_net - cash_cost - time_cost == -150
 assert capital_days == 24920
 assert isclose(average_capital, 830.6666666666666)
-assert peak_capital == 1068
+if peak_capital is not None:
+    assert peak_capital == 1068
 assert 10 * 4 - cash_cost - time_cost == -270
 print(f"月度交易净期望={trading_net}, 现金成本={cash_cost}, 假设时间成本={time_cost}")
 print(f"现金口径余额={trading_net-cash_cost}; 完整口径余额={trading_net-cash_cost-time_cost}")
-print(f"资金日={capital_days}, 平均占用={average_capital:.2f}, 给定峰值占用={peak_capital}")
+peak_summary = peak_capital if peak_capital is not None else "尚未计算（需新的时间表）"
+print(f"资金日={capital_days}, 平均占用={average_capital:.2f}, 给定峰值占用={peak_summary}")
+print(f"全部机会同时占用的上限={peak_upper_bound}；上限不是实际峰值。")
+print("给定峰值来自题目的并发假设；实际峰值需按每笔资金起止时间另算。")
