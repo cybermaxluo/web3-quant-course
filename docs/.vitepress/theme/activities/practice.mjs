@@ -82,7 +82,7 @@ export const activities = {
   },
   day23: {
     title: '同一期望，两种共同失败结构',
-    question: '三个同样的合约拥有相同边际成功概率。结果独立与结果完全一致时，全部失败的概率是否相同？',
+    question: '三个不同事件的合约拥有相同支付结构与边际成功概率。结果独立与结果完全一致时，全部失败的概率是否相同？',
     controls: [
       control('positions', '合约数量', 1, 8, 1, 3, '个'),
       control('probability', '假定单事件成功概率', 0, 100, 5, 60, '%'),

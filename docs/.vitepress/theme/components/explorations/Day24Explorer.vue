@@ -33,7 +33,7 @@ function trace(id) {
     <div><small>按原始来源只更新一次</small><strong>{{ number(activity.metrics['一次证据更新后概率']) }}%</strong></div>
     <div><small>错误地按篇数重复更新</small><strong>{{ number(activity.metrics['错误重复更新后概率']) }}%</strong></div>
   </div>
-  <p class="cx-feedback">这里用给定似然比演示去重。正文的预测截点是 10:15，10:20 发布的转述 B 已超出截点，原公告也只支持「计划审议」。</p>
+  <p class="cx-feedback">这里用给定似然比演示去重。假设材料发布后立即收到并处理完成，公开时间等于首次可得时间。正文的预测截点是 10:15，10:20 发布的转述 B 已超出截点，原公告也只支持「计划审议」。</p>
 </template>
 
 <style scoped>

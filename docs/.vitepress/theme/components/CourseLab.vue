@@ -14,7 +14,7 @@ const extent = computed(() => {
   const all = chart.value.map(point => point.value)
   return { min: Math.min(0, ...all), max: Math.max(0, ...all) }
 })
-const x = value => 145 + (value - extent.value.min) / (extent.value.max - extent.value.min || 1) * 360
+const x = value => 240 + (value - extent.value.min) / (extent.value.max - extent.value.min || 1) * 260
 const format = (value, digits = 2) => {
   if (typeof value !== 'number') return value
   const displayValue = Number(value.toFixed(digits)) === 0 ? 0 : value
@@ -43,7 +43,7 @@ const format = (value, digits = 2) => {
       <svg viewBox="0 0 640 260" role="img" :aria-label="chart.map(p => `${p.label}：${format(p.value)}`).join('；')" :style="{maxHeight: `${Math.max(170, chart.length * 36)}px`}">
         <line :x1="x(0)" :x2="x(0)" y1="12" y2="236" stroke="currentColor" opacity="0.35" />
         <g v-for="(point, i) in chart" :key="i" :transform="`translate(0,${16 + i * (218 / chart.length)})`">
-          <text x="137" y="15" text-anchor="end">{{ point.label }}</text>
+          <text x="228" y="15" text-anchor="end">{{ point.label }}</text>
           <rect :x="Math.min(x(0), x(point.value))" y="0" :width="Math.max(1, Math.abs(x(point.value) - x(0)))" :height="Math.min(24, 180/chart.length)" rx="3" :fill="point.value < 0 ? 'var(--course-negative)' : 'var(--vp-c-brand-1)'" />
           <text x="516" y="15">{{ format(point.value) }}</text>
         </g>

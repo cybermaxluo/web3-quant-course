@@ -28,6 +28,22 @@ class ExerciseParameterTests(unittest.TestCase):
                 _, output = self.run_exercise(day)
                 self.assertIn("断言通过", output)
 
+    def test_day01_total_loss_reports_undefined_recovery(self):
+        values, output = self.run_exercise(1, [
+            ("[0.20, -0.25, 0.10]", "[-1.0]"),
+            ("isclose(values[-1], 990,", "isclose(values[-1], 0,"),
+            ("isclose(total_return, -0.01,", "isclose(total_return, -1,"),
+            ("isclose(drawdown, 0.25,", "isclose(drawdown, 1,"),
+            ("assert isclose(recovery, 1 / 3, abs_tol=1e-9)", "assert recovery is None"),
+        ])
+        self.assertEqual(values["values"], [1000, 0])
+        self.assertEqual(values["drawdown"], 1)
+        self.assertIsNone(values["recovery"])
+        self.assertIn("最大回撤：100.00%", output)
+        self.assertIn("未定义", output)
+        self.assertIn("不能靠百分比恢复", output)
+        self.assertIn("断言通过", output)
+
     def test_day02_reduced_final_payment_updates_zero_rate_total(self):
         values, output = self.run_exercise(2, [
             ("bond = [(1, 50), (2, 1050)]", "bond = [(1, 50), (2, 1000)]"),
@@ -68,6 +84,21 @@ class ExerciseParameterTests(unittest.TestCase):
                 self.assertIn(f"未成交 {remaining} 份", first_line)
                 self.assertIn(f"支出 {spent:.2f} U", first_line)
 
+    def test_day03_zero_request_reports_undefined_average(self):
+        values, output = self.run_exercise(3, [
+            ("requested = 400", "requested = 0"),
+            ("filled == 400 and remaining == 0", "filled == 0 and remaining == 0"),
+            ("isclose(spent, 205) and isclose(average, 0.5125)",
+             "isclose(spent, 0) and average is None"),
+        ])
+        self.assertEqual((values["filled"], values["remaining"], values["spent"]), (0, 0, 0))
+        self.assertIsNone(values["average"])
+        first_line = output.splitlines()[0]
+        self.assertIn("需求 0 份", first_line)
+        self.assertIn("支出 0.00 U", first_line)
+        self.assertIn("均价 未定义", first_line)
+        self.assertIn("断言通过", output)
+
     def test_day05_changed_future_price_does_not_print_old_scenario(self):
         values, output = self.run_exercise(5, [
             ("first = hedged_pnl(2, 100, 104, 120, 121)",
@@ -77,6 +108,41 @@ class ExerciseParameterTests(unittest.TestCase):
         self.assertEqual(values["first"], (40, -42, -2))
         self.assertNotIn("期货 121", output)
         self.assertIn("第一种情景：现货 40 U，空头 -42 U，合计 -2 U", output)
+
+    def test_day07_zero_swap_reports_no_received_asset_and_undefined_price(self):
+        values, output = self.run_exercise(7, [
+            ("deposit_u = 100", "deposit_u = 0"),
+            ("assert isclose(execution_price, 110)", "assert execution_price is None"),
+        ])
+        self.assertEqual(values["received_x"], 0)
+        self.assertIsNone(values["execution_price"])
+        self.assertIn("最初池投入 0 U：收到 0.000000 枚 X，均价 未定义", output)
+        self.assertIn("断言通过", output)
+
+    def test_day07_changed_swap_reports_the_actual_input_amount(self):
+        values, output = self.run_exercise(7, [
+            ("deposit_u = 100", "deposit_u = 500"),
+            ("isclose(execution_price, 110)", "isclose(execution_price, 150)"),
+        ])
+        self.assertAlmostEqual(values["received_x"], 10 / 3)
+        self.assertAlmostEqual(values["execution_price"], 150)
+        self.assertIn("最初池投入 500 U：收到 3.333333 枚 X，均价 150.000 U/枚", output)
+
+    def test_day08_zero_quantity_reports_undefined_return_without_profit(self):
+        values, output = self.run_exercise(8, [
+            ("quantity = 100", "quantity = 0"),
+            ("isclose(initial_cost, 53)", "isclose(initial_cost, 0)"),
+            ("isclose(win_profit, 47) and isclose(lose_profit, -53)",
+             "isclose(win_profit, 0) and isclose(lose_profit, 0)"),
+            ("isclose(expected_profit, 3,", "isclose(expected_profit, 0,"),
+            ("[(0.50, -3), (0.53, 0), (0.56, 3)]", "[(0.50, 0), (0.53, 0), (0.56, 0)]"),
+        ])
+        for key in ["initial_cost", "win_profit", "lose_profit", "expected_profit"]:
+            self.assertEqual(values[key], 0)
+        self.assertIn("期望净利润 0.00 U", output)
+        self.assertIn("期望收益率 未定义", output)
+        self.assertIn("投入为零", output)
+        self.assertIn("断言通过", output)
 
     def test_day08_break_even_probability_does_not_fail_float_identity(self):
         values, output = self.run_exercise(8, [

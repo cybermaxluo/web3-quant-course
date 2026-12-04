@@ -5,9 +5,9 @@ import { number } from './format.mjs'
 
 const same = ref(false)
 const contracts = [
-  { name: 'A · 获批', independent: '各自原因 A' },
-  { name: 'B · 开工', independent: '各自原因 B' },
-  { name: 'C · 交付', independent: '各自原因 C' },
+  { name: '项目 A 获批', independent: '各自原因 A' },
+  { name: '项目 B 获批', independent: '各自原因 B' },
+  { name: '项目 C 获批', independent: '各自原因 C' },
 ]
 const { metrics, values } = readActivity('day23')
 const tail = computed(() => metrics[same.value ? '同结果情景：全部失败' : '独立情景：全部失败'])
@@ -15,7 +15,7 @@ const tail = computed(() => metrics[same.value ? '同结果情景：全部失败
 
 <template>
   <h3>三份合约会不会一起失败？</h3>
-  <p>每份支付 {{ values.stake }} 教学金额，每个事件成功概率都假设为 {{ values.probability }}%。把三条独立路径改为共享一个原因，观察最坏结果出现的概率。</p>
+  <p>考察三个不同项目是否获批，每份合约支付 {{ values.stake }} 教学金额，每个事件成功概率都假设为 {{ values.probability }}%。分别假设审批结果彼此独立，或由同一政策完全决定，观察全部失败的概率。</p>
   <div class="cx-actions">
     <button :aria-pressed="!same" @click="same = false">独立情景</button>
     <button :aria-pressed="same" @click="same = true">同结果情景</button>
@@ -36,7 +36,7 @@ const tail = computed(() => metrics[same.value ? '同结果情景：全部失败
     <div><small>总期望净收益</small><strong>{{ number(metrics['总期望净收益']) }} 教学金额</strong></div>
     <div><small>全部失败时损失</small><strong>{{ number(metrics['全部失败时合约损失']) }} 教学金额</strong></div>
   </div>
-  <p class="cx-feedback">{{ same ? '假设三者结果完全一致，一起失败的概率就是共同结果失败的 40%。' : '假设三者独立，三者都失败的概率为 40% × 40% × 40%。' }} 两种情景用于检验假设，真实事件还需调查依赖程度。</p>
+  <p class="cx-feedback">{{ same ? '假设同一政策决定三个项目一起获批或一起失败，全部失败概率为 40%。' : '假设三个项目审批互相独立，全部失败概率为 40% × 40% × 40%。' }} 这是两种教学假设；共享一个原因并不必然意味着结果完全一致，真实依赖程度需要另行调查。</p>
 </template>
 
 <style scoped>
