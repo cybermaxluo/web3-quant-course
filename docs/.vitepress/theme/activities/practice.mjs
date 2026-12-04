@@ -300,7 +300,7 @@ export const activities = {
       const saving = 8 - totalTime
       return {
         metrics: [
-          metric('提示精确率', alerts ? detected / alerts * 100 : '没有提示，无法定义', '%'),
+          metric('提示精确率', alerts ? detected / alerts * 100 : '没有提示，无法定义', alerts ? '%' : ''),
           metric('错误召回率', detected / 4 * 100, '%'),
           metric('遗漏错误数', 4 - detected, '条', 0),
           metric('工具任务总耗时', totalTime, '分钟'),

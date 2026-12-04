@@ -22,7 +22,9 @@ assert isclose(expected_profit, 3, abs_tol=1e-9)
 assert isclose(expected_profit, quantity * (probability - price - fee), abs_tol=1e-9)
 print(f"联合比例 {joint:.2%}；事件给定信号 {conditional:.2%}；信号给定事件 {reverse_conditional:.2%}")
 print(f"成功利润 {win_profit:.2f} U；失败利润 {lose_profit:.2f} U")
-print(f"期望净利润 {expected_profit:.2f} U；按投入计算的期望收益率 {expected_profit / initial_cost:.3%}")
+# 只整理浮点舍入产生的负零显示；上面的原始计算与断言保持不变。
+display_profit = 0 if isclose(expected_profit, 0, abs_tol=1e-9) else expected_profit
+print(f"期望净利润 {display_profit:.2f} U；按投入计算的期望收益率 {display_profit / initial_cost:.3%}")
 for p, expected in [(0.50, -3), (0.53, 0), (0.56, 3)]:
     result = quantity * (p - price - fee)
     assert isclose(result, expected, abs_tol=1e-9)

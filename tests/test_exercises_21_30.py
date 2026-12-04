@@ -10,6 +10,15 @@ EXERCISES = Path(__file__).resolve().parents[1] / "docs" / "public" / "exercises
 
 
 class ExerciseParameterTests(unittest.TestCase):
+    def test_day30_zero_quantity_does_not_display_a_loss(self):
+        output = self.run_exercise(30, [
+            ("0.01, 100, 0", "0.01, 0, 0"),
+            ("expected_net, 4", "expected_net, 0"),
+            ("realized_net, -56", "realized_net, 0"),
+        ])
+        self.assertIn("单笔已实现模拟净收益=0.00", output)
+        self.assertNotIn("-0.00", output)
+
     def run_exercise(self, day, replacements=()):
         path = EXERCISES / f"day{day}.py"
         source = path.read_text(encoding="utf-8")

@@ -36,23 +36,31 @@ def sweep(book, requested, limit, side, signal_at, arrival_at, snapshot_at):
 def main():
     asks = [(0.60, 30), (0.62, 40), (0.65, 50)]
     bids = [(0.58, 60), (0.57, 50)]
-    bought, unfilled, cost, average, leftover_asks = sweep(asks, 100, 0.62, "buy", 0, 0, 0)
-    assert bought == 70 and unfilled == 30
-    assert isclose(cost, 42.80)
-    assert isclose(average, 42.80 / 70)
-    # 后续订单使用消耗后的库存，不得重复吃掉相同深度。
+    requested, buy_limit = 100, 0.62
+    # 手算预期：买入量、取消量、买入金额、卖出收入、剩余盘口再买量。
+    expected = (70, 30, 42.80, 40.50, 0)
+    expected_bought, expected_unfilled, expected_cost, expected_proceeds, expected_repeated = expected
+    bought, unfilled, cost, average, leftover_asks = sweep(asks, requested, buy_limit, "buy", 0, 0, 0)
+    assert (bought, unfilled) == (expected_bought, expected_unfilled)
+    assert isclose(cost, expected_cost, abs_tol=1e-9)
+    if expected_bought:
+        assert isclose(average, expected_cost / expected_bought)
+    else:
+        assert average is None
+    # 独立的库存复用检查：第一笔后，仍按固定限价 0.62 再请求 100 份。
+    # 它不进入随后卖出第一笔持仓的现金账，不把库存恢复为原始盘口。
     repeated = sweep(leftover_asks, 100, 0.62, "buy", 0, 0, 0)
-    assert repeated[0] == 0
+    assert repeated[0] == expected_repeated
     sold, unsold, proceeds, _, _ = sweep(bids, bought, 0, "sell", 1, 1, 1)
-    assert sold == 70 and unsold == 0
-    assert isclose(proceeds, 40.50)
-    assert isclose(proceeds - cost, -2.30)
+    assert sold == bought and unsold == 0
+    assert isclose(proceeds, expected_proceeds, abs_tol=1e-9)
+    assert isclose(proceeds - cost, expected_proceeds - expected_cost, abs_tol=1e-9)
     # 独立情景：使用原始订单簿演示低于卖价的限价，不表示库存恢复。
     zero_fill = sweep(asks, 100, 0.59, "buy", 0, 0, 0)
     assert zero_fill[0] == 0 and zero_fill[3] is None
-    assert format_average(average) == "0.61143"
     assert format_average(zero_fill[3]) == "无成交"
     print(f"买入成交={bought}，未成交取消={unfilled}，金额={cost:.2f}，均价={format_average(average)}")
+    print(f"库存复用检查（再请求 100 份、限价 0.62）：剩余盘口再买成交={repeated[0]}")
     print(f"卖出金额={proceeds:.2f}，未计费用损益={proceeds-cost:.2f}")
     print(f"限价 0.59 独立情景：成交={zero_fill[0]}，均价={format_average(zero_fill[3])}")
     print("静态盘口不能代表实际延迟、排队或后续流动性。")

@@ -1,0 +1,6 @@
+二十次独立检验至少一次误报：0.64151
+训练冠军编号=7，训练成绩=14，独立测试成绩=2
+500 轮平均训练冠军成绩=11.884，平均独立测试成绩=-0.536
+配置摘要： {"candidates":10,"data":"synthetic_fair_coins","rounds":60,"seed":20261220,"selection":"highest_train_sum"}
+SHA-256： bd8252f27b0a3e14b8c9bcd64c3b6f7c596681b239b8ae448ef4fc117093f6a1
+哈希只能标识内容，不能单独证明历史时间或数据真实性。

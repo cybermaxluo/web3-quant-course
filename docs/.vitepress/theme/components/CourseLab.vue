@@ -15,7 +15,11 @@ const extent = computed(() => {
   return { min: Math.min(0, ...all), max: Math.max(0, ...all) }
 })
 const x = value => 145 + (value - extent.value.min) / (extent.value.max - extent.value.min || 1) * 360
-const format = (value, digits = 2) => typeof value === 'number' ? new Intl.NumberFormat('zh-CN', { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(value) : value
+const format = (value, digits = 2) => {
+  if (typeof value !== 'number') return value
+  const displayValue = Number(value.toFixed(digits)) === 0 ? 0 : value
+  return new Intl.NumberFormat('zh-CN', { maximumFractionDigits: digits, minimumFractionDigits: digits }).format(displayValue)
+}
 </script>
 
 <template>

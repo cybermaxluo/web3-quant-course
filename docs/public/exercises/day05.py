@@ -21,7 +21,7 @@ financing = 200 * 0.05 * 0.5
 fees = 2
 net = down[2] - financing - fees
 assert isclose(net, 1)
-print(f"现货 120、期货 121：现货 {first[0]} U，空头 {first[1]} U，合计 {first[2]} U")
+print(f"第一种情景：现货 {first[0]} U，空头 {first[1]} U，合计 {first[2]} U")
 print(f"到期均为 80：现货 {down[0]} U，空头 {down[1]} U，合计 {down[2]} U")
 print(f"终点基差扩大到 5：合计 {widened[2]} U")
 print(f"融资成本 {financing:.2f} U、费用 {fees:.2f} U，到期净利润 {net:.2f} U")

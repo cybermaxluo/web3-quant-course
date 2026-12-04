@@ -1,6 +1,15 @@
 import { test, expect } from '@playwright/test'
 import { activities } from '../../docs/.vitepress/theme/activities/index.mjs'
 
+test('盈亏平衡实验显示零，不把舍入误差显示成负零', async ({ page }) => {
+  await page.goto('lessons/day08.html')
+  await page.getByRole('slider', { name: '实际买入均价', exact: false }).focus()
+  for (let step = 0; step < 3; step++) await page.getByRole('slider', { name: '实际买入均价', exact: false }).press('ArrowRight')
+  await expect(page.locator('.lab-metrics')).toContainText('56.00')
+  await expect(page.locator('.lab-metrics')).not.toContainText('-0.00')
+  await expect(page.locator('.lab-chart')).not.toContainText('-0.00')
+})
+
 for (const width of [390, 1440]) {
   for (let day = 1; day <= 30; day++) {
     const id = `day${String(day).padStart(2,'0')}`

@@ -166,6 +166,7 @@ test('Day29 无误报不等于无遗漏，工具耗时必须含复核和纠错',
   near(metric(result, '时间节约比例'), 37.5)
   const noAlerts = run('day29', { detected: 0, falseAlerts: 0 })
   assert.equal(metric(noAlerts, '提示精确率'), '没有提示，无法定义')
+  assert.equal(noAlerts.metrics.find(item => item.label === '提示精确率').unit, '')
   assert.equal(metric(noAlerts, '错误召回率'), 0)
   near(metric(run('day29', { detected: 4, falseAlerts: 1 }), '提示精确率'), 80)
   near(metric(run('day29', { correction: 5 }), '相对人工节约时间'), -2)

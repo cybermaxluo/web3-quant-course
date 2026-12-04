@@ -36,5 +36,7 @@ print("教学模拟：全部断言通过；不代表真实历史收益或alpha")
 print("状态计数:", dict(Counter(r["state"] for r in records)))
 print(f"可评分比例={len(valid)/len(records):.1%}; 已结算中有效比例={len(valid)/len(settled):.1%}")
 print(f"模型Brier={model_brier:.5f}; 同刻市场Brier={market_brier:.5f}; 差={model_brier-market_brier:.5f}")
-print(f"单笔期望净收益={expected_net:.2f}; 单笔已实现模拟净收益={realized_net:.2f}")
+# 零成交可能产生浮点负零，只整理显示，不修改原始计算和断言。
+display_realized = 0 if realized_net == 0 else realized_net
+print(f"单笔期望净收益={expected_net:.2f}; 单笔已实现模拟净收益={display_realized:.2f}")
 print("合格结论：流程可复算，当前六个配对未观察到模型优于基线；长期判断证据不足。")

@@ -68,6 +68,16 @@ class ExerciseParameterTests(unittest.TestCase):
                 self.assertIn(f"未成交 {remaining} 份", first_line)
                 self.assertIn(f"支出 {spent:.2f} U", first_line)
 
+    def test_day05_changed_future_price_does_not_print_old_scenario(self):
+        values, output = self.run_exercise(5, [
+            ("first = hedged_pnl(2, 100, 104, 120, 121)",
+             "first = hedged_pnl(2, 100, 104, 120, 125)"),
+            ("first == (40, -34, 6)", "first == (40, -42, -2)"),
+        ])
+        self.assertEqual(values["first"], (40, -42, -2))
+        self.assertNotIn("期货 121", output)
+        self.assertIn("第一种情景：现货 40 U，空头 -42 U，合计 -2 U", output)
+
     def test_day08_break_even_probability_does_not_fail_float_identity(self):
         values, output = self.run_exercise(8, [
             ("probability = 0.56", "probability = 0.53"),
@@ -75,6 +85,17 @@ class ExerciseParameterTests(unittest.TestCase):
         ])
         self.assertAlmostEqual(values["expected_profit"], 0)
         self.assertIn("期望净利润 0.00 U", output)
+
+    def test_day08_break_even_output_does_not_report_negative_zero(self):
+        _, output = self.run_exercise(8, [
+            ("price = 0.52", "price = 0.55"),
+            ("isclose(initial_cost, 53)", "isclose(initial_cost, 56)"),
+            ("isclose(win_profit, 47) and isclose(lose_profit, -53)",
+             "isclose(win_profit, 44) and isclose(lose_profit, -56)"),
+            ("isclose(expected_profit, 3,", "isclose(expected_profit, 0,"),
+            ("[(0.50, -3), (0.53, 0), (0.56, 3)]", "[(0.50, -6), (0.53, -3), (0.56, 0)]"),
+        ])
+        self.assertNotIn("-0.00", output)
 
     def test_day08_break_even_price_keeps_zero_checks_and_sensitivity_cases(self):
         values, output = self.run_exercise(8, [
