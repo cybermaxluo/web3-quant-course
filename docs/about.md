@@ -7,7 +7,7 @@ description: Max Luo 的量化入门实验课：作者、项目入口与开源�
 
 本课程作者为 **Max Luo**，GitHub 账号是 **[@cybermaxluo](https://github.com/cybermaxluo)**。
 
-《量化入门实验课》面向希望补齐金融、概率与研究方法的读者，以 30 天课程、浏览器实验、手算和 Python 练习组织学习。课程中的数字均按教学情景说明，不代表作者的交易业绩或实盘策略。
+《量化入门实验课》面向希望补齐金融、概率与研究方法的读者，以 30 天课程、浏览器实验、手算和 Python 练习组织学习。
 
 - [公开源码与版本记录](https://github.com/cybermaxluo/web3-quant-course)
 - [报告错误或提出改进建议](https://github.com/cybermaxluo/web3-quant-course/issues)
