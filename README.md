@@ -1,6 +1,6 @@
-# 量化入门实验课
+# 量化交易入门实验课
 
-**30 天 Web3 与预测市场量化入门：先理解风险，再研究量化。**
+**从金融基础到 Web3 与预测市场研究**
 
 作者：**[Max Luo](https://github.com/cybermaxluo)**（GitHub：@cybermaxluo）。[作者与开源许可](https://cybermaxluo.github.io/web3-quant-course/about.html)。
 

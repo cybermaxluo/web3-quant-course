@@ -48,6 +48,6 @@ Copyright © 2026 **Max Luo and contributors**。
 
 分享或改编课程时，可以这样署名，并说明你改了什么：
 
-> 改编自 Max Luo 与贡献者的《量化入门实验课》，采用 CC BY 4.0 许可。原项目：[web3-quant-course](https://github.com/cybermaxluo/web3-quant-course)。修改内容：……
+> 改编自 Max Luo 与贡献者的《量化交易入门实验课》，采用 CC BY 4.0 许可。原项目：[web3-quant-course](https://github.com/cybermaxluo/web3-quant-course)。修改内容：……
 
 署名时保留[许可链接](https://creativecommons.org/licenses/by/4.0/)，不要暗示原作者为改编版本背书。学习日志与个人研究记录请保存在自己的目录；贡献方式见[参与贡献](/contributing)。

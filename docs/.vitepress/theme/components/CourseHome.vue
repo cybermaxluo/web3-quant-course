@@ -18,9 +18,9 @@ const weeks = [
   <main class="course-home">
     <section class="home-hero">
       <div class="eyebrow">WEB3 · 预测市场 · 开源课程</div>
-      <h1>先理解风险，<br><span>再研究量化。</span></h1>
+      <h1>量化交易<br><span>入门实验课</span></h1>
+      <p class="home-lead">从金融基础到 Web3 与预测市场研究</p>
       <AuthorCredit />
-      <p class="home-lead">30 天，把金融、概率和回测连成一条学习路径。每一课，都从一个可以亲手改变的实验开始。</p>
       <div class="home-actions"><a class="course-button" :href="withBase(`/lessons/${next.day}.html`)">{{ complete ? '继续学习' : '开始第一课' }}</a><a class="secondary-button" :href="withBase('/lessons/day08.html')">先体验预测市场实验</a></div>
       <p class="home-meta">每天 3—4 小时 · 无需交易账户 · 浏览器实验零安装</p>
       <p class="home-start"><a :href="withBase('/start.html')">第一次接触金融、公式或代码？先读零基础准备页 →</a></p>

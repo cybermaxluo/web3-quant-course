@@ -9,8 +9,8 @@ const groups = [
 ]
 export default defineConfig({
   lang: 'zh-CN',
-  title: '量化入门实验课',
-  description: '30 天学习 Web3 与预测市场量化：金融、概率、回测与可复核研究。',
+  title: '量化交易入门实验课',
+  description: '从金融基础到 Web3 与预测市场研究。30 课，动手学习金融、概率统计与回测。',
   base: '/web3-quant-course/',
   appearance: true,
   cleanUrls: false,
