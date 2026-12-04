@@ -20,4 +20,4 @@ description: 从第1课到第30课实际操作、改参、填写作业与修复�
 
 公开站点复查还发现慢加载时首次操作可能丢失。现在实验和答题初始化完成前会显示准备提示并暂时禁用控件，准备好后即可操作。
 
-课程作者：[Max Luo](https://github.com/cybermaxluo)。作业中的合成预测、收益与成本仅用于教学，不代表作者个人经历或业绩。
+课程作者：[**Max Luo**](https://github.com/cybermaxluo)。
