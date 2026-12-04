@@ -70,9 +70,9 @@ scripts/                        课程校验与许可收集
 
 ## 贡献与许可
 
-欢迎通过 Issue 和 PR 纠正计算、改进教学或补充可复算案例。请读 [贡献指南](CONTRIBUTING.md) 和 [审查记录](REVIEW.md)。
+欢迎通过 Issue 和 PR 纠正计算、改进教学或补充可复算案例。请读 [贡献指南](CONTRIBUTING.md)。
 
-完整顺序实作见[模拟学员30课报告](LEARNER_WALKTHROUGH.md)和[逐课作业及复算包](examples/learner-run/README.md)。这是模型模拟实作，不是真人试教或真实交易业绩；建议先独立练习再看作业。
+综合作业可参考[七行合成日志研究示例](examples/research-study/README.md)，包含对应规则、数据、报告与复算脚本。建议先独立练习，再对照示例。
 
 - 原创程序代码：[MIT](LICENSE)。
 - 原创课程文字、题目与模板文字：[CC BY 4.0](LICENSE-CONTENT.md)。

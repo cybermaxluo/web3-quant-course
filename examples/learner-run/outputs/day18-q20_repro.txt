@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "scripts/day18-q20_repro.py", line 62, in <module>
-    main()
-    ~~~~^^
-  File "scripts/day18-q20_repro.py", line 45, in main
-    assert repeated[0] == 0
-           ^^^^^^^^^^^^^^^^
-AssertionError
