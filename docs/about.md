@@ -9,11 +9,23 @@ description: 认识课程作者 Max Luo：Web3 安全架构、交易所攻防研
 
 我是 **Max Luo**，从事网络安全工作十余年。曾在加密货币交易所负责 AI 安全工程团队，也曾负责 SHEIN 的全球应用安全和 AI 安全工作。
 
-我的 Web3 研究主要关注交易所安全架构，包括钱包与托管、密钥签名、交易结算和资金风险。我写了《中心化交易所安全架构指南》，也与合作者做了交易所十年攻防复盘，梳理攻击者怎样接近资金、哪些控制失效，以及如何检查这些防线。文章、案例和防御矩阵都放在 [Web3 交易所安全研究](https://github.com/cybermaxluo/crypto-exchange-security-research) 中。
+我主要关注 Web3 安全架构，以及 AI Agent 在企业安全体系建设中的应用。下面是我的主要项目和写作：
 
-我在 [Xeye Labs](https://xeye.io/) 做 Web3 安全工具。[Xeye Key](https://xeye.io/key) 可以检查 Bitcoin、EVM 和 Solana 的公钥是否已在链上公开，也提供域名证书查询和 GitHub 仓库的密码算法依赖检查。密码资产盘点和后量子密码（PQC）迁移准备，也是我正在研究的问题。
+1. **[Web3 交易所安全研究](https://github.com/cybermaxluo/crypto-exchange-security-research)**
 
-我创办了开源项目 [Teloa](https://github.com/teloa-ai/teloa)，也写了开源书 [《AISecOps》](https://github.com/cybermaxluo/AISecOps)。Teloa 用于搭建和管理 AI 员工团队。我关心 AI Agent 在安全体系里承担什么职责、有哪些权限，以及人如何监督和接管它的工作。
+   包括我撰写的《中心化交易所安全架构指南》，以及与合作者完成的交易所十年攻防复盘。内容涵盖钱包托管、密钥签名、交易结算和资金风险，附有案例资料与防御矩阵。
+
+2. **[Xeye Labs](https://xeye.io/) / [Xeye Key](https://xeye.io/key)**
+
+   我的 Web3 安全工具项目。Xeye Key 可以检查 Bitcoin、EVM 和 Solana 的链上公钥暴露情况，也提供域名证书查询和 GitHub 仓库的密码依赖检查。相关研究包括密码资产盘点和后量子密码（PQC）迁移准备。
+
+3. **[Teloa](https://github.com/teloa-ai/teloa)**
+
+   我创办的开源项目，让使用者在同一工作空间内组建 AI 员工团队、分配任务、管理工具和权限，并监督 Agent 的工作。
+
+4. **[《AISecOps》](https://github.com/cybermaxluo/AISecOps)**
+
+   我写的开源书，介绍如何用 AI 做安全工作，以及 AI 系统自身的安全问题。
 
 更多项目和文章见我的 GitHub：**[@cybermaxluo](https://github.com/cybermaxluo)**。
 
