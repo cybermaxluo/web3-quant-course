@@ -6,7 +6,11 @@ import BayesExplorer from './explorations/BayesExplorer.vue'
 import TimelineExplorer from './explorations/TimelineExplorer.vue'
 
 defineProps({ day: { type: String, required: true } })
-const components = { day03: OrderBookExplorer, day08: ExpectationExplorer, day09: BayesExplorer, day17: TimelineExplorer }
+const lessonModules = import.meta.glob('./explorations/Day*Explorer.vue', { eager: true, import: 'default' })
+const components = {
+  ...Object.fromEntries(Object.entries(lessonModules).map(([path, component]) => [`day${path.match(/Day(\d{2})Explorer/)[1]}`, component])),
+  day03: OrderBookExplorer, day08: ExpectationExplorer, day09: BayesExplorer, day17: TimelineExplorer,
+}
 const ready = ref(false)
 const revision = ref(0)
 onMounted(() => { ready.value = true })

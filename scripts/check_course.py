@@ -13,7 +13,7 @@ errors = []
 for item in course:
     path = DOCS / 'lessons' / (item['day'] + '.md')
     text = path.read_text()
-    for component in ('CourseLab', 'LessonQuiz', 'LessonProgress'):
+    for component in ('ConceptExplorer', 'CourseLab', 'LessonQuiz', 'LessonProgress'):
         if text.count(f'<{component} day="{item["day"]}"') != 1:
             errors.append(f'{path.name}: missing/duplicated {component}')
     if len(text) < 1800 or '开放题参考答案' not in text:
@@ -48,4 +48,4 @@ for path in scripts:
 if errors:
     print('\n'.join(errors))
     sys.exit(1)
-print('PASS: 30 complete lessons, 30 lab/quiz/progress entries, local links and 26 Python exercises.')
+print('PASS: 30 complete lessons, 30 exploration/lab/quiz/progress entries, local links and 26 Python exercises.')

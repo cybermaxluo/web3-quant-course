@@ -17,6 +17,12 @@ description: "先修：Day 13、16、21的Brier、时间戳与冻结设计｜约
 
 ## 先猜，再动手
 
+尝试为每条记录选择去向。留意两种覆盖率的分母各自何时变化。
+
+<ConceptExplorer day="day22" />
+
+### 自由参数实验
+
 <CourseLab day="day22" />
 
 ## 直观解释：先封好信封，再打开答案

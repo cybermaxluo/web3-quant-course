@@ -33,7 +33,7 @@ const y = value => 118 - value * 1.8
     <p>一份 Yes 合约，事件发生时兑付 1 U，否则为 0。现在每份售价 0.90 U，每份另收 0.01 U 费用。买 100 份。</p>
     <div class="cx-readout"><span><small>你估计的发生概率</small><strong>80%</strong></span><span><small>每份买入价格</small><strong>0.90 U</strong></span></div>
     <div class="cx-grid" role="img" aria-label="100个格子中80个为发生权重，20个为不发生权重"><i v-for="n in 100" :key="n" :class="{ active: n <= 80 }" /></div>
-    <p class="cx-small">绿色 80 格 + 浅色 20 格 = 概率权重。一次交易只会走向一个结局。</p>
+    <p class="cx-small">紫色 80 格 + 浅色 20 格 = 概率权重。一次交易只会走向一个结局。</p>
     <div class="cx-equation"><span>买价 90 + 总费用 1</span><strong>共支出 91 U</strong></div>
     <div class="cx-actions"><button :aria-pressed="guess === 'positive'" @click="guess = 'positive'">期望为正</button><button :aria-pressed="guess === 'negative'" @click="guess = 'negative'">期望为负</button></div>
     <div class="cx-feedback" role="status"><template v-if="guess"><strong>{{ guess === 'negative' ? '判断对了。' : '胜率很高，但买得太贵。' }}期望是 −11 U。</strong><br>发生赚 9，不发生亏 91。<br>80% × 9 + 20% × (−91) = −11 U。</template><template v-else>先选一个答案，再揭晓账本。这里比较的是期望利润，不是发生概率本身。</template></div>
@@ -77,7 +77,7 @@ const y = value => 118 - value * 1.8
       <text v-for="v in [-40, -20, 0, 20, 40]" :key="v" x="38" :y="y(v) + 6" text-anchor="end">{{ signed(v) }}</text>
       <text v-for="v in [20, 40, 60, 90]" :key="v" :x="x(v)" y="226" text-anchor="middle">{{ (v / 100).toFixed(2) }}</text>
       <text x="185" y="249" text-anchor="middle">每份买价 / U</text>
-      <line :x1="x(20)" :y1="y(probability - fee - 20)" :x2="x(90)" :y2="y(probability - fee - 90)" stroke="var(--cx-green)" stroke-width="3" />
+      <line :x1="x(20)" :y1="y(probability - fee - 20)" :x2="x(90)" :y2="y(probability - fee - 90)" stroke="var(--cx-accent)" stroke-width="3" />
       <line :x1="x(price)" :x2="x(price)" :y1="y(outcome.expected)" y2="205" stroke="var(--cx-blue)" stroke-dasharray="3 4" />
       <circle :cx="x(price)" :cy="y(outcome.expected)" r="6" fill="var(--cx-blue)" />
     </svg>

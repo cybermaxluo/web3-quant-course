@@ -101,7 +101,8 @@ test('第十七课逐条选择训练名单，改变条件须重新判断', async
   await expect(lab.locator('.cx-feedback[role=status]')).toContainText('名单正确：A、B、C、D、E')
 })
 
-for (const day of ['day03', 'day08', 'day09', 'day17']) {
+for (let lesson = 1; lesson <= 30; lesson++) {
+  const day = `day${String(lesson).padStart(2, '0')}`
   test(`${day} 图解在 320px 暗色下无页面溢出`, async ({ page }) => {
     const errors = []
     page.on('pageerror', error => errors.push(error.message))
