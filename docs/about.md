@@ -7,21 +7,21 @@ description: 认识课程作者 Max Luo：Web3 安全架构、交易所攻防研
 
 ## 关于 Max Luo
 
-我是 **Max Luo**，一名专注于 **Web3 安全架构、AI 安全与安全工程** 的研究者与工程师。我有十余年网络安全实践与团队建设经验，工作与研究覆盖加密交易所安全、钱包与托管、密钥和签名安全、交易与清结算风控，以及 **AI Agent 在安全体系建设中的应用**。
+我是 **Max Luo**，从事网络安全工作十余年，目前在一家加密货币交易所负责 AI 安全工程团队，此前负责过 SHEIN 的全球应用安全和 AI 安全工作。
 
-我撰写了《中心化交易所安全架构指南》，并与合作者开展交易所十年攻防复盘研究，围绕账户访问、资产准入、交易结算、钱包托管、财资支付和生产基础设施，分析安全控制如何设计、落地与验证。相关文章、案例与防御矩阵收录于 [Web3 交易所安全研究](https://github.com/cybermaxluo/crypto-exchange-security-research)。
+我的 Web3 研究主要关注交易所安全架构，包括钱包与托管、密钥签名、交易结算和资金风险。我写了《中心化交易所安全架构指南》，也与合作者做了交易所十年攻防复盘，梳理攻击者怎样接近资金、哪些控制失效，以及如何检查这些防线。文章、案例和防御矩阵都放在 [Web3 交易所安全研究](https://github.com/cybermaxluo/crypto-exchange-security-research) 中。
 
-通过 [Xeye Labs](https://xeye.io/)，我把 Web3 安全研究转化为可使用的工具。[Xeye Key](https://xeye.io/key) 是其中一个项目，提供 Bitcoin、EVM 与 Solana 的链上公钥暴露检查。我也围绕密码资产清单与后量子密码（PQC）迁移准备开展探索，将链上风险分析、密码学研究与工程实现连接起来。
+我在 [Xeye Labs](https://xeye.io/) 做 Web3 安全工具。[Xeye Key](https://xeye.io/key) 可以检查 Bitcoin、EVM 和 Solana 的公钥是否已在链上公开，也提供域名证书查询和 GitHub 仓库的密码算法依赖检查。密码资产盘点和后量子密码（PQC）迁移准备，也是我正在研究的问题。
 
-我也是开源项目 [Teloa](https://github.com/teloa-ai/teloa) 创始人、开源书 [《AISecOps》](https://github.com/cybermaxluo/AISecOps) 作者。我持续探索如何用 AI Agent 支撑安全体系的设计、建设与持续改进，并把安全研究与工程经验整理成可复用的工具、流程和课程。
+我创办了开源项目 [Teloa](https://github.com/teloa-ai/teloa)，也写了开源书 [《AISecOps》](https://github.com/cybermaxluo/AISecOps)。Teloa 用于搭建和管理 AI 员工团队。我关心 AI Agent 在安全体系里承担什么职责、有哪些权限，以及人如何监督和接管它的工作。
 
-我的更多项目与文章见 GitHub：**[@cybermaxluo](https://github.com/cybermaxluo)**。
+更多项目和文章见我的 GitHub：**[@cybermaxluo](https://github.com/cybermaxluo)**。
 
 ## 这门课的思路
 
-在《量化入门实验课》中，我从 Web3 资产与交易机制出发，把安全研究和工程实践中的几个习惯带入量化学习：写清假设、核对数据、算清成本，让结论能够被复查。
+这门课写给想了解 Web3 和预测市场量化、但还没系统学过金融与统计的人。内容从一笔交易的成本和收益开始，逐步讲到概率判断、数据处理和回测。
 
-课程面向希望系统补齐金融、概率统计与回测基础的读者。30 课从一笔交易的资金流出发，逐步连接概率判断、数据时点、执行成本与研究评价。每课结合图解探索、自由参数实验、手算和 Python 练习，让读者亲手改变条件，观察结果为何变化，最后交付一份别人也能复算的研究。
+30 课都配有图解、参数实验和练习。学的时候先手算，再改参数，看看结果为什么变。最后整理一份研究，把用过的数据、计算方法和结论放在一起，让别人能照着重算。
 
 ## 项目与反馈
 
