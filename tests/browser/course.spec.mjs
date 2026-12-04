@@ -1,6 +1,38 @@
 import { test, expect } from '@playwright/test'
 import { activities } from '../../docs/.vitepress/theme/activities/index.mjs'
 
+test('脚本尚未加载时禁用交互，初始化后首次操作立即生效', async ({ page }) => {
+  let releaseScripts
+  const scriptsReady = new Promise(resolve => { releaseScripts = resolve })
+  await page.route('**/*.js', async route => {
+    await scriptsReady
+    await route.continue()
+  })
+  try {
+    await page.goto('lessons/day04.html', { waitUntil: 'commit' })
+    const slider = page.locator('.course-lab input[type=range]').first()
+    const answer = page.locator('.lesson-quiz fieldset').first().locator('input').nth(activities.day04.quiz[0].answer)
+    const progress = page.getByRole('button', { name: '标记本课已完成' })
+    await expect(slider).toBeVisible()
+    await expect(slider).toBeDisabled()
+    await expect(answer).toBeDisabled()
+    await expect(progress).toBeDisabled()
+    await expect(page.getByRole('button', { name: '重置实验' })).toBeDisabled()
+    await expect(page.getByRole('button', { name: '重新作答' })).toBeDisabled()
+    releaseScripts()
+    await expect(slider).toBeEnabled()
+    const before = await page.locator('.lab-metrics').innerText()
+    await slider.press('ArrowRight')
+    await expect(page.locator('.lab-metrics')).not.toHaveText(before)
+    await answer.check()
+    await expect(page.locator('.quiz-feedback').first()).toContainText('回答正确')
+    await progress.click()
+    await expect(page.getByRole('button', { name: '取消完成标记' })).toHaveAttribute('aria-pressed', 'true')
+  } finally {
+    releaseScripts()
+  }
+})
+
 test('盈亏平衡实验显示零，不把舍入误差显示成负零', async ({ page }) => {
   await page.goto('lessons/day08.html')
   await page.getByRole('slider', { name: '实际买入均价', exact: false }).focus()

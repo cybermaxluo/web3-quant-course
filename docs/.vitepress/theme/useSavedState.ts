@@ -17,5 +17,5 @@ export function useSavedState(key: () => string, normalize: (value: Record<strin
   watch(state, value => {
     if (ready.value) canSave.value = writeRecord(storage, key(), value)
   }, { deep: true })
-  return { state, canSave, reset: () => { state.value = normalize({}) } }
+  return { state, ready, canSave, reset: () => { state.value = normalize({}) } }
 }
