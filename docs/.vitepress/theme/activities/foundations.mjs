@@ -1,3 +1,4 @@
+import { fillOrderBook, binaryContract, bayesEvidence } from './explorations.mjs'
 // 所有金额、价格和概率均为教学设定；U 是虚构记账单位。
 const control = (key, label, min, max, step, value, unit) => ({ key, label, min, max, step, value, unit })
 const metric = (label, value, unit = '', digits = 2) => ({ label, value, unit, digits })
@@ -73,16 +74,9 @@ export const activities = {
       control('firstDepth', '0.50 档可用数量', 0, 300, 10, 100, '份'),
     ],
     evaluate({ quantity, limit, firstDepth }) {
-      const asks = [[0.5, firstDepth], [0.51, 200], [0.53, 300]]
-      let remaining = quantity
-      let spent = 0
-      const fills = asks.map(([price, available]) => {
-        const filled = price <= limit ? Math.min(remaining, available) : 0
-        remaining -= filled
-        spent += price * filled
-        return { label: `${price.toFixed(2)} 档（份）`, value: filled }
-      })
-      const filled = quantity - remaining
+      const book = fillOrderBook({ quantity, limit, firstDepth })
+      const { filled, remaining, spent } = book
+      const fills = book.rows.map(row => ({ label: `${row.price.toFixed(2)} 档（份）`, value: row.taken }))
       return {
         metrics: [metric('已成交数量', filled, '份', 0), metric('未成交数量', remaining, '份', 0), metric('买入支出', spent, 'U'), metric('成交均价', filled ? spent / filled : '无成交，均价未定义', filled ? 'U/份' : '', 6)],
         explanation: '逐档从便宜到昂贵匹配，0.51 档固定 200 份，0.53 档固定 300 份。均价只用实际成交数量作分母；未成交部分没有持仓，也不虚构价格补齐。静态快照假设所示深度可用，未模拟延迟、撤单、排队或手续费。',
@@ -214,10 +208,7 @@ export const activities = {
       control('quantity', '持有份数', 0, 1000, 10, 100, '份'),
     ],
     evaluate({ probability, price, fee, quantity }) {
-      const cost = quantity * (price + fee)
-      const win = quantity - cost
-      const lose = -cost
-      const expected = probability / 100 * win + (1 - probability / 100) * lose
+      const { cost, win, lose, expected } = binaryContract({ probability, price, fee, quantity })
       const unreachable = price + fee > 1 ? '含成本买价超过最高支付，盈亏平衡概率超过 100%，在此模型中不可达。' : ''
       return {
         metrics: [metric('总投入', cost, 'U'), metric('发生时净损益', win, 'U'), metric('未发生时净损益', lose, 'U'), metric('期望净损益', expected, 'U'), metric('期望投入收益率', cost === 0 ? '投入为零，收益率未定义' : expected / cost * 100, cost === 0 ? '' : '%', 3), metric('盈亏平衡概率', (price + fee) * 100, '%')],
@@ -242,18 +233,12 @@ export const activities = {
       control('evidenceCount', '假设条件独立的阳性证据条数', 1, 3, 1, 1, '条'),
     ],
     evaluate({ prior, sensitivity, falsePositive, evidenceCount }) {
-      const p = prior / 100
-      const hit = sensitivity / 100
-      const falseAlarm = falsePositive / 100
-      const trueWeight = p * hit ** evidenceCount
-      const falseWeight = (1 - p) * falseAlarm ** evidenceCount
-      const evidenceWeight = trueWeight + falseWeight
-      const oneWeight = p * hit + (1 - p) * falseAlarm
+      const { trueCount, falseCount, posterior, singlePosterior } = bayesEvidence({ prior, sensitivity, falsePositive, evidenceCount })
       const undefinedProbability = '证据概率为零，无法条件化'
       return {
-        metrics: [metric('预期真告警数', 10000 * trueWeight, '个', 2), metric('预期误告警数', 10000 * falseWeight, '个', 2), metric('条件独立模型后验', evidenceWeight === 0 ? undefinedProbability : trueWeight / evidenceWeight * 100, evidenceWeight === 0 ? '' : '%', 4), metric('只计一条来源时后验', oneWeight === 0 ? undefinedProbability : p * hit / oneWeight * 100, oneWeight === 0 ? '' : '%', 4)],
+        metrics: [metric('预期真告警数', trueCount, '个', 2), metric('预期误告警数', falseCount, '个', 2), metric('条件独立模型后验', posterior === null ? undefinedProbability : posterior * 100, posterior === null ? '' : '%', 4), metric('只计一条来源时后验', singlePosterior === null ? undefinedProbability : singlePosterior * 100, singlePosterior === null ? '' : '%', 4)],
         explanation: '以 10000 个假设样本换算预期计数，数值可以不是整数；多条证据时，计数表示每条都阳性的样本。乘方只适用于在异常和正常两种状态下都条件独立、且性能相同的信号。若只是同一来源的复述，应保留只计一条的后验，不能重复更新。两种状态都不可能产生证据时，后验未定义。',
-        chart: [{ label: '预期真告警（个）', value: 10000 * trueWeight }, { label: '预期误告警（个）', value: 10000 * falseWeight }],
+        chart: [{ label: '预期真告警（个）', value: trueCount }, { label: '预期误告警（个）', value: falseCount }],
       }
     },
     takeaway: '检出率回答“有异常时多常告警”，后验回答“已告警时多常异常”。条件方向和来源依赖缺一不可。',

@@ -1,3 +1,4 @@
+import { trainingSet } from './explorations.mjs'
 // 所有记录、价格与费用均为教学设定；纯函数计算，不读取行情或账户。
 const control = (key, label, min, max, step, value, unit) => ({ key, label, min, max, step, value, unit });
 const metric = (label, value, unit = '', digits = 2) => ({ label, value, unit, digits });
@@ -203,13 +204,10 @@ export const activities = {
       control('labelB', '事件 B 的标签首次可得时刻', 3, 12, 0.5, 8, '天'),
     ],
     evaluate({ fitTime, gap, labelB }) {
-      const rows = [['A', 1, 3], ['B', 2, labelB], ['C', 4, 5], ['D', 5, 5.5], ['E', 6, 9], ['F', 8, 11]];
-      const past = rows.filter(([, predicted]) => predicted < fitTime);
-      const known = past.filter(([, , available]) => available < fitTime);
-      const selected = known.filter(([, predicted]) => predicted <= fitTime - gap);
+      const { rows, selected, unknown, excluded } = trainingSet({ fitTime, gap, labelB });
       return {
-        metrics: [metric('训练事件', selected.map(([id]) => id).join('、') || '无'), metric('训练事件数', selected.length, '个', 0), metric('过去记录中标签尚不可用', past.length - known.length, '个', 0), metric('已知标签中被间隔排除', known.length - selected.length, '个', 0)],
-        explanation: `记录格式为“事件：预测日/标签可得日”：${rows.map(([id, predicted, available]) => `${id}：${predicted}/${available}`).join('；')}。拟合前只允许预测日<拟合日且标签可得日<拟合日，再要求预测日≤拟合日−间隔。等时标签不纳入。六个字母代表不同事件，当前实验只核查名单，不拟合模型。`,
+        metrics: [metric('训练事件', selected.map(({ id }) => id).join('、') || '无'), metric('训练事件数', selected.length, '个', 0), metric('过去记录中标签尚不可用', unknown, '个', 0), metric('已知标签中被间隔排除', excluded, '个', 0)],
+        explanation: `记录格式为“事件：预测日/标签可得日”：${rows.map(({ id, predicted, available }) => `${id}：${predicted}/${available}`).join('；')}。拟合前只允许预测日<拟合日且标签可得日<拟合日，再要求预测日≤拟合日−间隔。等时标签不纳入。六个字母代表不同事件，当前实验只核查名单，不拟合模型。`,
       };
     },
     takeaway: '每个预测原点都要重新核对标签可得性。前置间隔无法修复最终值回填或事件组重复。',
